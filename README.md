@@ -1,2 +1,2 @@
 # campus-activity-system
-基于Python和MySQL的图书管理系统
+基于 Python + MySQL 的校园活动管理系统
