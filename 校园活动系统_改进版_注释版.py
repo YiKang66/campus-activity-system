@@ -111,7 +111,6 @@ def prompt_nonempty(label: str, default: str | None = None) -> str:
 
 
 # ==================== 功能讲解：整数输入 ====================
-# 对应函数：prompt_int
 # 实现步骤：读取用户输入，处理默认值、空值和格式错误；不合法时提示重新输入。
 # 讲解要点：在输入阶段约束状态，减少误操作；写入数据库时仍由业务规则和数据库约束检查。
 def prompt_int(label: str, default: int | None = None, min_value: int | None = None) -> int:
