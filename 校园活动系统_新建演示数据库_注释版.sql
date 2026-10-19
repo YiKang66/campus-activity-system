@@ -1,11 +1,11 @@
 -- 【脚本讲解】本文件依次创建数据库、基础表、统计视图、示例数据、存储过程和触发器。
--- 表显式使用utf8mb4_unicode_ci，与数据库和存储过程保持一致，避免MySQL 8默认排序规则差异导致报名失败。
+-- 表、存储过程和连接统一使用 utf8mb4_unicode_ci，避免 MySQL 8 默认排序规则不同导致报名报错。
 -- 触发器会随对应数据操作自动执行；存储过程由CALL调用；视图由SELECT查询。
 CREATE DATABASE campus_activity_db_v2
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
 USE campus_activity_db_v2;
-SET NAMES utf8mb4;
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 -- ==================== 功能讲解：admin ====================
 -- 对象类型：TABLE。
 -- 实现说明：管理员账号及角色，主键admin_id；被公告和黑名单作为设置者引用。
@@ -311,7 +311,7 @@ INSERT INTO attendance(attend_id, reg_id, student_id, checkin_code, status, chec
 ('AT001', 'R001', 'S202401', 'AI202601', '已报名', NULL, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY)),
 ('AT002', 'R002', 'S202402', 'AI202602', '已报名', NULL, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY)),
 ('AT003', 'R003', 'S202403', 'BB202603', '已报名', NULL, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY)),
-('AT004', 'R004', 'S202401', 'DB202604', '已签到', DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY)),
+('AT004', 'R004', 'S202401', 'DB202604', '已签到', TIMESTAMP(DATE_SUB(CURRENT_DATE, INTERVAL 10 DAY), '10:30:00'), DATE_SUB(NOW(), INTERVAL 12 DAY), TIMESTAMP(DATE_SUB(CURRENT_DATE, INTERVAL 10 DAY), '10:30:00')),
 ('AT005', 'R005', 'S202405', 'DB202605', '缺席', NULL, DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY));
 
 -- 【示例数据】向announcement插入演示记录，便于测试后续关联查询和业务规则。

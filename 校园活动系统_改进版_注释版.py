@@ -3,7 +3,7 @@
 
 运行前准备：
 1. 新建演示：执行“校园活动系统_新建演示数据库_注释版.sql”。
-   保留原数据：备份后执行“校园活动系统_保留数据升级.sql”，设置 DB_NAME=campus_activity_db。
+   此脚本用于新建演示库；已有同名数据库时不要重复导入，先备份并另建测试库。
 2. 安装依赖：python -m pip install pymysql cryptography
 3. 默认数据库连接：root / 123456 / 127.0.0.1:3306 / campus_activity_db_v2
    也可通过环境变量 DB_HOST、DB_PORT、DB_USER、DB_PASSWORD、DB_NAME 修改。
@@ -111,6 +111,7 @@ def prompt_nonempty(label: str, default: str | None = None) -> str:
 
 
 # ==================== 功能讲解：整数输入 ====================
+# 对应函数：prompt_int
 # 实现步骤：读取用户输入，处理默认值、空值和格式错误；不合法时提示重新输入。
 # 讲解要点：在输入阶段约束状态，减少误操作；写入数据库时仍由业务规则和数据库约束检查。
 def prompt_int(label: str, default: int | None = None, min_value: int | None = None) -> int:
